@@ -1,0 +1,16 @@
+<?php
+include('db.php');
+$user_id = $_SESSION['user_id'];
+
+$query = "SELECT * FROM orders WHERE user_id='$user_id' ORDER BY order_date DESC";
+$result = mysqli_query($conn, $query);
+
+echo "<h2>My Orders</h2>";
+while($row = mysqli_fetch_assoc($result)){
+  echo "<div class='order'>
+          <p>Order ID: {$row['order_id']}</p>
+          <p>Total: ₹{$row['total_price']}</p>
+          <p>Status: {$row['status']}</p>
+        </div>";
+}
+?>

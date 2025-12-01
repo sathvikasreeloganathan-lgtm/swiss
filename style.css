@@ -1,0 +1,18 @@
+.dashboard {
+  display: flex;
+  flex-wrap: wrap;
+}
+.sidebar {
+  width: 25%;
+  background: #f2f2f2;
+  padding: 15px;
+}
+.content {
+  width: 75%;
+  padding: 15px;
+}
+@media (max-width: 768px) {
+  .sidebar, .content {
+    width: 100%;
+  }
+}
